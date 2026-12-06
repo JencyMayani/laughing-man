@@ -24,7 +24,7 @@ for(let i=0; i<SQUARE_COUNT; i++){
     square.style.left="225px";
     square.style.top="175px";
     square.addEventListener("mouseover", ()=>{
-    square.src = "orochimaru_50x50.jpg";
+    square.src = "orochimaru.jpg";
     });
 
     square.addEventListener("mouseout", ()=>{
@@ -48,6 +48,21 @@ Array.from(box.children).forEach(
             }
             x = x + dx;
             y = y + dy;
+            // Left and right walls
+            if(x <= 0 || x >= box.clientWidth - element.offsetWidth){
+            dx = -dx;
+            x = Math.max(0, Math.min(x, box.clientWidth - element.offsetWidth));
+            element.style.borderColor = getColor();
+            element.style.backgroundColor = getColor();
+        }
+
+            // Top and bottom walls
+            if(y <= 0 || y >= box.clientHeight - element.offsetHeight){
+                dy = -dy;
+                y = Math.max(0, Math.min(y, box.clientHeight - element.offsetHeight));
+                element.style.borderColor = getColor();
+                element.style.backgroundColor = getColor();
+            }
             element.style.left = x + "px";
             element.style.top = y + "px";
 
